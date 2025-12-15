@@ -1,0 +1,10 @@
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-Migrate
+Flask-Login
+Flask-Bcrypt
+Flask-Session
+Authlib
+captcha
+requests

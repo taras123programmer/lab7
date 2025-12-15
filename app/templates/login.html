@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+     <main>
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} mt-3">
+        {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}   
+
+    <div class="container">
+        <h2>Вхід</h2>
+        <form action="#" method="get">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Увійти</button>
+        </form>
+        <p>Ще немає акаунту? <a href="{{ url_for('register') }}">Зареєструватися</a></p>
+        <p>Забули пароль? <a href="{{ url_for('restore_password') }}">Скинути</a></p>
+    </div>
+    </main>
+</body>
+</html>
+
